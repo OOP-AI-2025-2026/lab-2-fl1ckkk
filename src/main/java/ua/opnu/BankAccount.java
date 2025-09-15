@@ -1,23 +1,23 @@
 package ua.opnu;
 
 /**
- * Клас для опису банківського рахунку клієнта.
+ * Клас, що представляє банківський рахунок.
  */
-public final class BankAccount {
+public class BankAccount {
 
     /** Ім'я власника рахунку. */
-    private final String accountName;
+    String accountName;
 
-    /** Поточний баланс рахунку. */
-    private double balance;
+    /** Баланс рахунку. */
+    double balance;
 
-    /** Сума комісії за транзакцію. */
-    private double transactionFee;
+    /** Комісія за транзакції. */
+    double transactionFee;
 
     /**
-     * Конструктор банківського рахунку.
+     * Створює новий рахунок з вказаним ім'ям та початковим балансом.
      *
-     * @param name ім'я власника
+     * @param name ім'я власника рахунку
      * @param initialBalance початковий баланс
      */
     public BankAccount(final String name, final double initialBalance) {
@@ -27,72 +27,49 @@ public final class BankAccount {
     }
 
     /**
-     * Встановлює суму комісії за транзакцію.
-     *
-     * @param fee сума комісії
-     */
-    public void setTransactionFee(final double fee) {
-        if (fee >= 0) {
-            this.transactionFee = fee;
-        }
-    }
-
-    /**
-     * Поповнення рахунку.
-     *
-     * @param amount сума для внесення
-     */
-    public void deposit(final double amount) {
-        if (amount > 0) {
-            this.balance += amount;
-        }
-    }
-
-    /**
-     * Повертає поточний баланс.
+     * Повертає баланс рахунку.
      *
      * @return баланс
      */
     public double getBalance() {
-        return this.balance;
+        return balance;
     }
 
     /**
-     * Зняття коштів з рахунку з урахуванням комісії.
+     * Встановлює комісію за транзакції.
      *
-     * @param amount сума для зняття
-     * @return true, якщо успішно знято
+     * @param fee розмір комісії
      */
-    public boolean withdraw(final double amount) {
-        if (amount > 0 && this.balance >= amount + this.transactionFee) {
-            this.balance -= (amount + this.transactionFee);
-            return true;
-        }
-        return false;
+    public void setTransactionFee(final double fee) {
+        this.transactionFee = fee;
     }
 
     /**
-     * Переказ коштів на інший рахунок.
+     * Знімає гроші з рахунку.
      *
-     * @param receiver рахунок одержувача
+     * @param amount сума зняття
+     */
+    public void withdraw(final double amount) {
+        balance -= (amount + transactionFee);
+    }
+
+    /**
+     * Переказує гроші на інший рахунок.
+     *
+     * @param target рахунок отримувача
      * @param amount сума переказу
-     * @return true, якщо успішно
      */
-    public boolean transfer(final BankAccount receiver, final double amount) {
-        if (amount > 0 && this.balance >= amount + this.transactionFee) {
-            this.balance -= (amount + this.transactionFee);
-            receiver.deposit(amount);
-            return true;
-        }
-        return false;
+    public void transfer(final BankAccount target, final double amount) {
+        this.withdraw(amount);
+        target.balance += amount;
     }
 
     /**
      * Повертає ім'я власника рахунку.
      *
-     * @return ім'я власника
+     * @return ім'я
      */
     public String getName() {
-        return this.accountName;
+        return accountName;
     }
 }
