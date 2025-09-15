@@ -4,76 +4,63 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Клас описує студента з іменем, роком навчання та переліком курсів.
+ * Клас, що описує студента: його ім'я, рік навчання та список дисциплін.
  */
 public final class Student {
 
-    /**
-     * Ім'я студента.
-     */
-    private String studentName;
-
-    /**
-     * Рік навчання.
-     */
-    private int studyYear;
-
-    /**
-     * Курси, на які записаний студент.
-     */
-    private List<String> courses;
-
-    /**
-     * Максимально допустимий рік навчання.
-     */
+    /** Максимальний рік навчання. */
     private static final int MAX_YEAR = 4;
 
-    /**
-     * Базова вартість навчання.
-     */
-    private static final int BASE_TUITION = 20000;
+    /** Вартість навчання за рік у гривнях. */
+    private static final int TUITION_PER_YEAR = 20000;
+
+    /** Ім'я студента. */
+    private final String studentName;
+
+    /** Рік навчання студента (1-MAX_YEAR). */
+    private final int studyYear;
+
+    /** Список дисциплін, які вивчає студент. */
+    private final List<String> courses;
 
     /**
-     * Створює нового студента.
+     * Конструктор студента.
      *
-     * @param initName ім'я студента
-     * @param initYear рік навчання
+     * @param name ім'я студента
+     * @param year рік навчання (1-MAX_YEAR)
      */
-    public Student(final String initName, final int initYear) {
-        this.studentName = initName;
-        if (initYear > MAX_YEAR) {
-            this.studyYear = MAX_YEAR;
-        } else {
-            this.studyYear = initYear;
+    public Student(final String name, final int year) {
+        if (year < 1 || year > MAX_YEAR) {
+            throw new IllegalArgumentException(
+                    "Рік навчання повинен бути від 1 до " + MAX_YEAR + "."
+            );
         }
+        this.studentName = name;
+        this.studyYear = year;
         this.courses = new ArrayList<>();
     }
 
     /**
-     * Додає курс студенту.
+     * Додає дисципліну до списку студента.
      *
-     * @param courseName назва курсу
+     * @param courseName назва дисципліни
      */
     public void addCourse(final String courseName) {
-        if (courseName != null && !courseName.isEmpty()) {
-            courses.add(courseName);
-        }
+        this.courses.add(courseName);
     }
 
-    /**
-     * Видаляє всі курси студента.
-     */
+    /** Видаляє всі дисципліни студента. */
     public void dropAll() {
-        courses.clear();
+        this.courses.clear();
     }
 
     /**
-     * Повертає кількість курсів.
+     * Повертає кількість дисциплін, які вивчає студент.
      *
-     * @return кількість курсів
+     * @return кількість дисциплін
      */
     public int getCourseCount() {
-        return courses.size();
+        return this.courses.size();
     }
 
     /**
@@ -82,24 +69,24 @@ public final class Student {
      * @return ім'я
      */
     public String getName() {
-        return studentName;
+        return this.studentName;
     }
 
     /**
-     * Розраховує вартість навчання залежно від року навчання.
+     * Повертає суму грошей, яку студент заплатив за навчання.
      *
-     * @return вартість навчання
+     * @return сума у гривнях
      */
     public int getTuition() {
-        return BASE_TUITION * studyYear;
+        return this.studyYear * TUITION_PER_YEAR;
     }
 
     /**
-     * Повертає рік навчання.
+     * Повертає рік навчання студента.
      *
      * @return рік навчання
      */
     public int getYear() {
-        return studyYear;
+        return this.studyYear;
     }
 }
