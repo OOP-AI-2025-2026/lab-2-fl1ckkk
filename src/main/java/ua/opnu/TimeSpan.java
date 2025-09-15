@@ -1,46 +1,152 @@
 package ua.opnu;
 
+/**
+ * Клас описує часовий проміжок у годинах і хвилинах.
+ */
+public final class TimeSpan {
 
-public class TimeSpan {
+    /**
+     * Кількість годин.
+     */
+    private int hours;
 
-    // TODO: add class fields
+    /**
+     * Кількість хвилин.
+     */
+    private int minutes;
 
-    TimeSpan(int hours, int minutes) {
-        // TODO: write constructor body
+    /**
+     * Кількість хвилин у годині.
+     */
+    private static final int MINUTES_IN_HOUR = 60;
+
+    /**
+     * Максимально допустима кількість хвилин (0–59).
+     */
+    private static final int MAX_MINUTES = 59;
+
+    /**
+     * Створює новий об'єкт часової тривалості.
+     *
+     * @param initHours   початкові години
+     * @param initMinutes початкові хвилини
+     */
+    public TimeSpan(final int initHours, final int initMinutes) {
+        this.hours = initHours;
+        this.minutes = initMinutes;
+        normalize();
     }
 
-    int getHours() {
-        return 0;
+    /**
+     * Повертає кількість годин.
+     *
+     * @return години
+     */
+    public int getHours() {
+        return hours;
     }
 
-    int getMinutes() {
-        // TODO: write method body
-        return 0;
+    /**
+     * Повертає кількість хвилин.
+     *
+     * @return хвилини
+     */
+    public int getMinutes() {
+        return minutes;
     }
 
-    void add(int hours, int minutes) {
-        // TODO: write method body
+    /**
+     * Додає години та хвилини до поточного об’єкта.
+     *
+     * @param addHours   години
+     * @param addMinutes хвилини
+     */
+    public void add(final int addHours, final int addMinutes) {
+        this.hours += addHours;
+        this.minutes += addMinutes;
+        normalize();
     }
 
-    void addTimeSpan(TimeSpan timespan) {
-        // TODO: write method body
+    /**
+     * Додає інший часовий проміжок.
+     *
+     * @param timespan інший об’єкт TimeSpan
+     */
+    public void addTimeSpan(final TimeSpan timespan) {
+        if (timespan != null) {
+            this.hours += timespan.hours;
+            this.minutes += timespan.minutes;
+            normalize();
+        }
     }
 
-    double getTotalHours() {
-        // TODO: write method body
-        return 0;
+    /**
+     * Повертає загальну кількість годин.
+     *
+     * @return години (з десятковою частиною)
+     */
+    public double getTotalHours() {
+        return hours + (minutes / (double) MINUTES_IN_HOUR);
     }
 
-    int getTotalMinutes() {
-        // TODO: write method body
-        return 0;
+    /**
+     * Повертає загальну кількість хвилин.
+     *
+     * @return хвилини
+     */
+    public int getTotalMinutes() {
+        return hours * MINUTES_IN_HOUR + minutes;
     }
 
-    void subtract(TimeSpan span) {
-        // TODO: write method body
+    /**
+     * Віднімає інший часовий проміжок.
+     *
+     * @param span об’єкт TimeSpan
+     */
+    public void subtract(final TimeSpan span) {
+        if (span != null) {
+            this.hours -= span.hours;
+            this.minutes -= span.minutes;
+            normalize();
+        }
     }
 
-    void scale(int factor) {
-        // TODO: write method body
+    /**
+     * Масштабує часовий проміжок.
+     *
+     * @param factor множник
+     */
+    public void scale(final int factor) {
+        this.hours *= factor;
+        this.minutes *= factor;
+        normalize();
+    }
+
+    /**
+     * Перетворює часовий проміжок у рядок.
+     *
+     * @return рядок у форматі "H hours, M minutes"
+     */
+    @Override
+    public String toString() {
+        return hours + " hours, " + minutes + " minutes";
+    }
+
+    /**
+     * Нормалізує значення годин і хвилин.
+     */
+    private void normalize() {
+        if (minutes > MAX_MINUTES || minutes < 0) {
+            int extraHours = minutes / MINUTES_IN_HOUR;
+            int remainderMinutes = minutes % MINUTES_IN_HOUR;
+
+            if (remainderMinutes < 0) {
+                extraHours -= 1;
+                remainderMinutes += MINUTES_IN_HOUR;
+            }
+
+            hours += extraHours;
+            minutes = remainderMinutes;
+        }
     }
 }
